@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="ring-a"></span><span class="ring-b"></span></div>
+      <div>
+        <h1>TWINLIGHT <span>ATELIER</span></h1>
+        <p>12 painted scenes &middot; 91 hidden differences &middot; 3 ways to hunt</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat streak"><label>STREAK</label><strong id="streak">×1</strong></div>
+      <div class="stat"><label>STARS</label><strong id="stars">★ 0/36</strong></div>
+    </div>
+  </header>
+
+  <section id="levelbar">
+    <button id="prevBtn" class="nav-btn" title="Previous scene (←)">‹</button>
+    <div id="levelInfo">
+      <div id="levelKicker">SCENE 1 OF 12 · GENTLE</div>
+      <h2 id="levelName">Harbor Dawn</h2>
+      <div id="levelSub">Fishing boats wake under a peach sky</div>
+    </div>
+    <div id="foundBox">
+      <div id="foundBig">0 of 5 found</div>
+      <div id="foundDots" aria-label="differences found"></div>
+      <div id="remainText">5 differences remain</div>
+    </div>
+    <div id="timerBox">
+      <div id="timerText">2:30</div>
+      <div id="timerTrack"><div id="timerFill"></div></div>
+      <div id="timerLabel">TIME LEFT</div>
+    </div>
+    <button id="nextBtn" class="nav-btn" title="Next scene (→)">›</button>
+  </section>
+
+  <main id="stage">
+    <figure class="panel" id="panelLeft">
+      <figcaption><span class="tag original">ORIGINAL</span><span class="panel-hint">study it</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvasLeft" width="560" height="420"></canvas>
+        <div class="marks" id="marksLeft"></div>
+      </div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>VS</span></div>
+    <figure class="panel" id="panelRight">
+      <figcaption><span class="tag twin">THE TWIN</span><span class="panel-hint">click a difference</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvasRight" width="560" height="420"></canvas>
+        <div class="marks" id="marksRight"></div>
+        <div id="reticle" hidden></div>
+      </div>
+    </figure>
+    <div id="toast" hidden></div>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <div id="overlayKicker">SCENE COMPLETE</div>
+        <h2 id="overlayTitle">Every difference found!</h2>
+        <div id="overlayStars">★★★</div>
+        <p id="overlayText"></p>
+        <div id="overlayStats"></div>
+        <div class="overlay-actions">
+          <button id="overlayReplay" class="btn ghost">Replay scene</button>
+          <button id="overlayNext" class="btn primary">Next scene →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="controls">
+    <div class="mode-group" role="group" aria-label="Game mode">
+      <button class="mode-btn" data-mode="cozy">☕ Cozy<small>no clock</small></button>
+      <button class="mode-btn active" data-mode="timed">⏱ Timed<small>race the bar</small></button>
+      <button class="mode-btn" data-mode="expert">◆ Expert<small>no hints · −10s</small></button>
+    </div>
+    <button id="hintBtn" class="btn hint">✦ Hint <span id="hintCount">3</span></button>
+    <button id="restartBtn" class="btn ghost">↺ Restart</button>
+    <button id="mapBtn" class="btn ghost">▦ Scene map</button>
+    <button id="soundBtn" class="btn ghost">♪ Sound on</button>
+    <div id="message">Click either picture where they disagree. Wrong clicks cost 50 points.</div>
+  </section>
+
+  <section id="mapPanel" hidden>
+    <div class="map-head">
+      <h3>Scene map — 12 paintings, 91 differences</h3>
+      <span id="mapProgress"></span>
+    </div>
+    <div id="mapGrid"></div>
+  </section>
+
+  <footer id="footbar">
+    <span><b>Mouse</b> click a difference</span>
+    <span><b>Arrows + Enter</b> keyboard reticle</span>
+    <span><b>H</b> hint</span>
+    <span><b>R</b> restart</span>
+    <span><b>M</b> scene map</span>
+    <span class="foot-note">Every scene is painted live in code — no two hunts need the same eyes.</span>
+  </footer>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
